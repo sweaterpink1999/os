@@ -37,6 +37,17 @@ ________________________________________________________________________________
 ```
 apt update -y && apt upgrade -y --fix-missing && apt install -y xxd bzip2 wget curl sudo build-essential bsdmainutils screen dos2unix && update-grub && apt dist-upgrade -y && sleep 2 && reboot
 ```
+V2 BIZGO
+```
+cp /etc/apt/sources.list /etc/apt/sources.list.backup && \
+sed -i 's|https://mirror.biznetgio.com/ubuntu|http://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list && \
+apt clean && \
+apt update && \
+apt upgrade -y --fix-missing && \
+apt install -y xxd bzip2 wget curl sudo build-essential bsdmainutils screen dos2unix && \
+apt autoremove -y && \
+sleep 2 && reboot
+```
 ## INTSALL 2
 ```
 screen -S setup-session bash -c "wget -q https://raw.githubusercontent.com/sweaterpink1999/install-sh/main/install.sh && chmod +x install.sh && ./install.sh; read -p 'Tekan enter untuk keluar...'"
